@@ -41,6 +41,8 @@ header.top h1{font-size:24px;font-weight:600;margin:0}
 .f.cover p{color:inherit;font-size:max(11px,3cqw);margin:.3em 0;text-align:center}
 .f.cover img{max-width:80%;max-height:40%;object-fit:contain;margin:0 auto .8em}
 .f.m{visibility:hidden;pointer-events:none;width:50%;height:100%;right:auto;display:block}
+body{background:#353b64;color:#fff;font-family:system-ui,sans-serif;min-height:100vh;display:flex;justify-content:center;align-items:center;cursor:pointer}
+.blank{position:absolute;top:0;width:50%;height:100%;background:var(--cv,#1f5f5b);outline:3px solid var(--cv,#1f5f5b);transition:opacity .4s;pointer-events:none}
 </style>
 </head>
 <body>
@@ -191,13 +193,14 @@ function buildSides(){
     }
   });
   flush();
-  if (sides.length % 2) sides.push({k:'blank'});
+  if (sides.length % 2 === 0) sides.push({k:'blank'});
+  sides.push({k:'back', c: cover.c, t: cover.t});
   m.remove();
-  return { sides, cover };
 }
 
 function face(p, c){
   if (p.k === 'cover') return `<div class="f cover ${c}" style="background:${p.c};color:${p.t}">${p.h}</div>`;
+  if (p.k === 'back')  return `<div class="f cover ${c}" style="background:${p.c};color:${p.t}"></div>`;
   if (p.k === 'title') return `<div class="f ${c}"><p class="tt">${p.h}</p></div>`;
   if (p.k === 'text')  return `<div class="f t ${c}">${p.h}</div>`;
   if (p.k === 'cap')   return `<div class="f ${c}"><p class="cap">${p.h}</p></div>`;
@@ -248,9 +251,12 @@ document.title = $('titre').textContent;
 
 document.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(cur+1); if (e.key === 'ArrowLeft') go(cur-1); });
 book.addEventListener('pointerdown', e => { sx = e.clientX; });
-book.addEventListener('pointerup', e => {
+document.addEventListener('pointerup', e => {
   if (sx === null) return; const d = e.clientX - sx; sx = null;
   if (Math.abs(d) > 40) { sw = true; go(d < 0 ? cur+1 : cur-1); setTimeout(() => sw = false, 60); }
+});
+document.addEventListener('click', e => {
+  if (!sw && cur !== 0 && !book.contains(e.target)) go(0);
 });
 
 let lw = 0, rt;
