@@ -7,7 +7,7 @@
 <style>
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:#353b64;color:#fff;font-family:system-ui,sans-serif;min-height:100vh;display:flex;justify-content:center;align-items:center}
+body{background:#353b64;color:#fff;font-family:system-ui,sans-serif;min-height:100vh;display:flex;justify-content:center;align-items:center;cursor:pointer}
 .stage{width:100%;padding:20px 8px 18px;user-select:none;-webkit-user-select:none;touch-action:pan-y}
 header.top{text-align:center}
 header.top h1{font-size:24px;font-weight:600;margin:0}
@@ -15,7 +15,7 @@ header.top h1{font-size:24px;font-weight:600;margin:0}
 .scene{container-type:inline-size;width:min(100%,900px);margin:0 auto;padding:14px 14px 22px}
 .book{position:relative;width:84cqw;height:58.8cqw;margin:0 auto;perspective:1700px;transition:transform .85s cubic-bezier(.45,.05,.2,1)}
 .book.nt,.book.nt .leaf{transition:none}
-.blank{position:absolute;top:0;width:50%;height:100%;background:var(--cv,#1f5f5b);outline:3px solid var(--cv,#1f5f5b);transition:opacity .4s}
+.blank{position:absolute;top:0;width:50%;height:100%;background:var(--cv,#1f5f5b);outline:3px solid var(--cv,#1f5f5b);transition:opacity .4s;pointer-events:none}
 .blank.l{left:0;border-radius:6px 0 0 6px}
 .blank.r{left:50%;border-radius:0 6px 6px 0}
 .leaf{position:absolute;left:50%;top:0;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;
@@ -50,16 +50,6 @@ header.top h1{font-size:24px;font-weight:600;margin:0}
   <div class="scene" id="scene"><div class="book" id="book"><div class="blank l" id="bl"></div><div class="blank r" id="br"></div></div></div>
 </main>
 
-<!-- ============================ TON LIVRE ============================
-  <header>  = la couverture (un seul, en premier)
-              data-couleur = couleur de la couverture, data-texte = couleur du texte
-  <p>       = un paragraphe (ils s'enchaînent et se découpent seuls en pages)
-  <h3>      = un intertitre en gras dans le texte
-  <h2>      = une page de titre centrée
-  <hr>      = force le texte suivant à commencer sur une nouvelle page
-  <figure>  = image sur la page de gauche + légende sur la page de droite
-  Dans le texte : <b>gras</b>, <i>italique</i>
-==================================================================== -->
 <div id="livre" hidden>
 
   <header data-couleur="#1f5f5b" data-texte="#f6efe0">
@@ -98,8 +88,6 @@ header.top h1{font-size:24px;font-weight:600;margin:0}
     si ce n’est mon artiste préféré, et qui m’as construit dans ma technique artistique et dans les visuelles de certains de mes projets,
     de part son tracer typique et les teintes utiliser. </p>
 
- 
-  
   <figure>
     <img src="IMG_0508.jpeg" alt="figure A">
     <figcaption><b>Vladimir Veličković</b><br><i>figure A</i>, 1984, gravure sur papier, 60x40 cm, s.l</figcaption>
@@ -194,6 +182,7 @@ function buildSides(){
   if (sides.length % 2 === 0) sides.push({k:'blank'});
   sides.push({k:'back', c: cover.c, t: cover.t});
   m.remove();
+  return { sides, cover };
 }
 
 function face(p, c){
