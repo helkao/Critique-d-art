@@ -234,8 +234,6 @@ function build(){
 
 const h1 = $('livre').querySelector('header h1');
 document.title = h1 ? h1.textContent : 'Livre';
-$('titre').textContent = h1 ? h1.textContent : 'Livre';
-document.title = $('titre').textContent;
 
 document.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(cur+1); if (e.key === 'ArrowLeft') go(cur-1); });
 book.addEventListener('pointerdown', e => { sx = e.clientX; });
