@@ -46,7 +46,7 @@ header.top h1{font-size:24px;font-weight:600;margin:0}
 <body>
 
 <main class="stage" id="stage">
-  <header class="top"><h1 id="titre"></h1><div id="pos"></div></header>
+  <header class="top"><div id="pos"></div></header>
   <div class="scene" id="scene"><div class="book" id="book"><div class="blank l" id="bl"></div><div class="blank r" id="br"></div></div></div>
 </main>
 
@@ -209,7 +209,7 @@ function render(){
   $('bl').style.opacity = cur === 0 ? 0 : 1;
   $('br').style.opacity = cur === N ? 0 : 1;
   const l = 2*cur - 2, r = 2*cur - 1;
-  $('pos').textContent = cur === 0 ? 'Couverture' : cur === N ? 'Fin' : (cur === 1 ? String(r) : l + '–' + r);
+  $('pos').textContent = `${cur + 1}/${N + 1}`;
 }
 
 function go(n){ cur = Math.max(0, Math.min(N, n)); render(); }
@@ -233,6 +233,7 @@ function build(){
 }
 
 const h1 = $('livre').querySelector('header h1');
+document.title = h1 ? h1.textContent : 'Livre';
 $('titre').textContent = h1 ? h1.textContent : 'Livre';
 document.title = $('titre').textContent;
 
